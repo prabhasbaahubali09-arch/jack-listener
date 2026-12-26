@@ -1,4 +1,4 @@
-Build Jack APK
+name: Build Jack APK
 on: [push, workflow_dispatch]
 jobs:
   build:
