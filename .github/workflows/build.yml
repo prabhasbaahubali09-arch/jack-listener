@@ -4,6 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,6 +15,8 @@ jobs:
       - name: Write the app
         run: |
           mkdir -p app/src/main/java/com/sushanth/jackbg app/src/main/assets
+
+          mv app/src/main/res/drawable/icon-192.png app/src/main/res/drawable/logo.png
 
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -48,7 +51,7 @@ jobs:
               <uses-permission android:name="android.permission.RECORD_AUDIO"/>
               <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
               <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
-              <application android:label="Jack Listener">
+              <application android:label="Jack Listener" android:icon="@drawable/logo">
                   <activity android:name=".MainActivity" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
